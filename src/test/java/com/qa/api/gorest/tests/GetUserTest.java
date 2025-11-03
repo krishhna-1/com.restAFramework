@@ -1,0 +1,52 @@
+package com.qa.api.gorest.tests;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import com.qa.api.base.BaseTest;
+import com.qa.api.constants.AuthType;
+
+import io.restassured.http.ContentType;
+import io.restassured.response.Response;
+
+public class GetUserTest extends BaseTest {
+	
+	@Test
+	public void getAllUsersTest() {
+		Response response=restClient.get(BASE_UR, GOREST_USERS_ENDPOINT, null, null,
+				AuthType.BEARER_TOKEN, ContentType.JSON);
+		Assert.assertTrue(response.statusLine().contains("OK"));
+		
+	}
+	
+	@Test
+	public void getUsersWithQueryTest() {
+		Map<String, String> queryParams=new HashMap<String, String>();
+		queryParams.put("gender", "male");
+		queryParams.put("status", "active");
+	Response response=restClient.get(BASE_UR, GOREST_USERS_ENDPOINT, 
+			queryParams, null,
+			AuthType.BEARER_TOKEN, ContentType.JSON);
+		Assert.assertTrue(response.statusLine().contains("OK"));
+		
+	}
+
+	@Test
+	public void getSinleUser() {
+		String userId="7887682";
+	Response response=restClient.get(BASE_UR, 
+			GOREST_USERS_ENDPOINT+"/"+userId,
+			null, null, AuthType.BEARER_TOKEN, ContentType.JSON);
+	Assert.assertTrue(response.statusLine().contains("OK"));
+	}
+
+	
+	
+	
+	
+	
+	
+}
